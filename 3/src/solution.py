@@ -26,5 +26,31 @@ Base.metadata.create_all(engine)
 
 
 # BEGIN (write your solution here)
-
+def add_books(engine):
+    Session = sessionmaker(bind=engine)
+    session = Session()
+    try:
+        book1 = Book(
+            title='To Kill a Mockingbird',
+            author='Harper Lee',
+            published_year=1960
+        )
+        book2 = Book(
+            title='1984',
+            author='George Orwell',
+            published_year=1949
+        )
+        session.add(book1)
+        session.add(book2)
+        session.commit()
+        print("Книги успешно добавлены в базу данных")
+    except Exception as e:
+        session.rollback()
+        print(f"Ошибка при добавлении книг: {e}")
+        raise
+    finally:
+        session.close()
+        print("Сессия закрыта")
+if __name__ == "__main__":
+    add_books(engine)
 # END

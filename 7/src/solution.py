@@ -15,5 +15,11 @@ Base.metadata.create_all(engine)
 
 
 # BEGIN (write your solution here)
-
+def delete_director(session, director_id):
+    director = session.get(Director, director_id)
+    if not director:
+        return False
+    session.delete(director)
+    session.commit()
+    return True
 # END
